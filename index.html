@@ -782,6 +782,8 @@ render();
 /* ---------- 담당자 권한 확인 (공개 열람자에게는 아무 변화 없음) ---------- */
 if(HOST==="gh"){
  dls={save:blobSave};
+ const cta=document.querySelector(".cta");
+ if(cta&&!document.getElementById("ebk"))cta.insertAdjacentHTML("beforeend",'<a class="btn big" id="ebk" href="ebook/"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M8 3.6C6.6 2.7 4.6 2.4 2 2.6v9.6c2.6-.2 4.6.1 6 1 1.4-.9 3.4-1.2 6-1V2.6c-2.6-.2-4.6.1-6 1Zm0 0v9.6"/></svg>전자책으로 넘겨 보기</a>');
  const edMode=()=>{if(location.hash==="#edit"&&!ed){ed=true;adm=true;restore();render()}};
  window.addEventListener("hashchange",edMode);
  fetch("data.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{
